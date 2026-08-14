@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan VPS — Awan Nusantara</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="dot"></span>awan nusantara</a>
+    <div class="navlinks"></div>
+    <div class="nav-cta">
+      <a href="admin.html" class="btn btn-ghost btn-sm">Panel billing</a>
+    </div>
+  </div>
+</nav>
+
+<div class="orderbar">
+  <div class="wrap">
+    <div class="ostep active" id="step-ind-1"><span class="n">1</span>Pilih paket</div>
+    <div class="ostep" id="step-ind-2"><span class="n">2</span>Data &amp; pembayaran</div>
+    <div class="ostep" id="step-ind-3"><span class="n">3</span>Provisioning</div>
+  </div>
+</div>
+
+<div class="wrap order-layout">
+  <div>
+
+    <!-- STEP 1 -->
+    <div id="step-1">
+      <div class="card">
+        <h3>Paket VPS</h3>
+        <p class="hint">Harga per bulan, tagihan pertama prorata otomatis.</p>
+        <div class="optgrid" id="plan-options">
+          <div class="opt"><input type="radio" name="plan" id="plan-starter" value="starter" data-price="45000" data-spec="1 vCPU · 1GB RAM · 25GB NVMe">
+            <label for="plan-starter"><div class="otitle">Starter</div><div class="odesc">1 vCPU · 1GB RAM · 25GB NVMe</div><div class="odesc mono">Rp45.000/bln</div></label></div>
+          <div class="opt"><input type="radio" name="plan" id="plan-growth" value="growth" data-price="120000" data-spec="2 vCPU · 4GB RAM · 80GB NVMe" checked>
+            <label for="plan-growth"><div class="otitle">Growth</div><div class="odesc">2 vCPU · 4GB RAM · 80GB NVMe</div><div class="odesc mono">Rp120.000/bln</div></label></div>
+          <div class="opt"><input type="radio" name="plan" id="plan-scale" value="scale" data-price="310000" data-spec="4 vCPU · 8GB RAM · 160GB NVMe">
+            <label for="plan-scale"><div class="otitle">Scale</div><div class="odesc">4 vCPU · 8GB RAM · 160GB NVMe</div><div class="odesc mono">Rp310.000/bln</div></label></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Sistem operasi</h3>
+        <p class="hint">Image dasar, siap dipasangi stack Anda sendiri.</p>
+        <div class="optgrid" id="os-options">
+          <div class="opt"><input type="radio" name="os" id="os-ubuntu" value="Ubuntu 24.04 LTS" checked>
+            <label for="os-ubuntu"><div class="otitle">Ubuntu 24.04</div><div class="odesc">LTS, paling umum dipakai</div></label></div>
+          <div class="opt"><input type="radio" name="os" id="os-debian" value="Debian 12">
+            <label for="os-debian"><div class="otitle">Debian 12</div><div class="odesc">Ringan &amp; stabil</div></label></div>
+          <div class="opt"><input type="radio" name="os" id="os-almalinux" value="AlmaLinux 9">
+            <label for="os-almalinux"><div class="otitle">AlmaLinux 9</div><div class="odesc">Kompatibel RHEL</div></label></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Lokasi datacenter</h3>
+        <div class="optgrid" id="region-options">
+          <div class="opt"><input type="radio" name="region" id="reg-jkt" value="Jakarta, ID" checked>
+            <label for="reg-jkt"><div class="otitle">Jakarta</div><div class="odesc">Latensi lokal terbaik</div></label></div>
+          <div class="opt"><input type="radio" name="region" id="reg-sin" value="Singapore, SG">
+            <label for="reg-sin"><div class="otitle">Singapore</div><div class="odesc">Hub Asia Tenggara</div></label></div>
+          <div class="opt"><input type="radio" name="region" id="reg-nrt" value="Tokyo, JP">
+            <label for="reg-nrt"><div class="otitle">Tokyo</div><div class="odesc">Untuk trafik Asia Timur</div></label></div>
+        </div>
+      </div>
+
+      <button class="btn btn-signal" id="to-step-2">Lanjut ke data &amp; pembayaran</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step-2" style="display:none">
+      <div class="card">
+        <h3>Data pelanggan</h3>
+        <p class="hint">Kredensial VPS akan dikirim ke email ini.</p>
+        <div class="field-row">
+          <div class="field"><label for="fname">Nama lengkap</label><input id="fname" type="text" placeholder="Nama Anda"></div>
+          <div class="field"><label for="femail">Email</label><input id="femail" type="email" placeholder="nama@email.com"></div>
+        </div>
+        <div class="field"><label for="fhost">Hostname server (opsional)</label><input id="fhost" type="text" placeholder="app-produksi-01"></div>
+      </div>
+
+      <div class="card">
+        <h3>Metode pembayaran</h3>
+        <div class="optgrid" id="pay-options">
+          <div class="opt"><input type="radio" name="pay" id="pay-transfer" value="Transfer Bank" checked>
+            <label for="pay-transfer"><div class="otitle">Transfer Bank</div><div class="odesc">VA otomatis</div></label></div>
+          <div class="opt"><input type="radio" name="pay" id="pay-ewallet" value="E-Wallet">
+            <label for="pay-ewallet"><div class="otitle">E-Wallet</div><div class="odesc">QRIS</div></label></div>
+          <div class="opt"><input type="radio" name="pay" id="pay-card" value="Kartu">
+            <label for="pay-card"><div class="otitle">Kartu</div><div class="odesc">Debit/Kredit</div></label></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px">
+        <button class="btn btn-ghost" id="back-to-1">Kembali</button>
+        <button class="btn btn-signal" id="to-step-3">Bayar &amp; provisioning server</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step-3" style="display:none">
+      <div class="card">
+        <h3>Provisioning server</h3>
+        <p class="hint">Sedang membuat instance lewat API provider. Mohon tunggu.</p>
+        <div class="provision-log" id="log"></div>
+      </div>
+      <div class="card success-box" id="success-box" style="display:none">
+        <div class="ring">✓</div>
+        <h3 style="margin-bottom:8px">Server aktif</h3>
+        <p class="hint" style="margin-bottom:0">Kredensial root dikirim ke email yang Anda daftarkan. Kelola server dan tagihan lewat panel billing.</p>
+        <a href="admin.html" class="btn btn-signal" style="margin-top:20px;display:inline-flex">Buka panel billing</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY SIDEBAR -->
+  <aside class="card summary">
+    <h3>Ringkasan pesanan</h3>
+    <p class="hint">Ditagih bulanan, bisa dibatalkan kapan saja.</p>
+    <div class="summary-line"><span>Paket</span><b id="sum-plan">Growth</b></div>
+    <div class="summary-line"><span>Spesifikasi</span><b id="sum-spec" style="text-align:right;font-size:12px">2 vCPU · 4GB RAM · 80GB NVMe</b></div>
+    <div class="summary-line"><span>OS</span><b id="sum-os">Ubuntu 24.04 LTS</b></div>
+    <div class="summary-line"><span>Lokasi</span><b id="sum-region">Jakarta, ID</b></div>
+    <div class="summary-line"><span>Pembayaran</span><b id="sum-pay">Transfer Bank</b></div>
+    <div class="summary-total"><span>Total<br><span style="font-size:12px;color:var(--fog-dim)">per bulan</span></span><b id="sum-total" class="mono">Rp120.000</b></div>
+  </aside>
+</div>
+
+<script>
+const planInputs = document.querySelectorAll('input[name="plan"]');
+const osInputs = document.querySelectorAll('input[name="os"]');
+const regionInputs = document.querySelectorAll('input[name="region"]');
+const payInputs = document.querySelectorAll('input[name="pay"]');
+
+function fmtRp(n){ return 'Rp' + n.toLocaleString('id-ID'); }
+
+function updateSummary(){
+  const plan = document.querySelector('input[name="plan"]:checked');
+  const os = document.querySelector('input[name="os"]:checked');
+  const region = document.querySelector('input[name="region"]:checked');
+  const pay = document.querySelector('input[name="pay"]:checked');
+  document.getElementById('sum-plan').textContent = plan.labels[0].querySelector('.otitle').textContent;
+  document.getElementById('sum-spec').textContent = plan.dataset.spec;
+  document.getElementById('sum-os').textContent = os.value;
+  document.getElementById('sum-region').textContent = region.value;
+  if(pay) document.getElementById('sum-pay').textContent = pay.value;
+  document.getElementById('sum-total').textContent = fmtRp(parseInt(plan.dataset.price));
+}
+[...planInputs,...osInputs,...regionInputs,...payInputs].forEach(el=>el.addEventListener('change', updateSummary));
+
+// preselect plan from ?plan= query param
+const params = new URLSearchParams(window.location.search);
+const preplan = params.get('plan');
+if(preplan){
+  const target = document.getElementById('plan-'+preplan);
+  if(target){ target.checked = true; }
+}
+updateSummary();
+
+function goStep(n){
+  document.getElementById('step-1').style.display = n===1 ? 'block':'none';
+  document.getElementById('step-2').style.display = n===2 ? 'block':'none';
+  document.getElementById('step-3').style.display = n===3 ? 'block':'none';
+  [1,2,3].forEach(i=>{
+    const el = document.getElementById('step-ind-'+i);
+    el.classList.remove('active','done');
+    if(i<n) el.classList.add('done');
+    if(i===n) el.classList.add('active');
+  });
+}
+
+document.getElementById('to-step-2').addEventListener('click', ()=>goStep(2));
+document.getElementById('back-to-1').addEventListener('click', ()=>goStep(1));
+
+document.getElementById('to-step-3').addEventListener('click', ()=>{
+  goStep(3);
+  runProvisioning();
+});
+
+function runProvisioning(){
+  const log = document.getElementById('log');
+  log.innerHTML = '';
+  const region = document.querySelector('input[name="region"]:checked').value;
+  const os = document.querySelector('input[name="os"]:checked').value;
+  const lines = [
+    {t:'Memvalidasi pembayaran...', cls:'now'},
+    {t:'Pembayaran diterima', cls:'ok'},
+    {t:'Memanggil API provider (region: '+region+')...', cls:'now'},
+    {t:'Instance dibuat: vps-'+Math.floor(2000+Math.random()*900)+'', cls:'ok'},
+    {t:'Memasang image: '+os+'...', cls:'now'},
+    {t:'Mengatur jaringan &amp; IP dedicated...', cls:'now'},
+    {t:'IP dedicated ditetapkan', cls:'ok'},
+    {t:'Menjalankan health check...', cls:'now'},
+    {t:'Server online — 200 OK', cls:'ok'},
+  ];
+  let i = 0;
+  function step(){
+    if(i < lines.length){
+      const div = document.createElement('div');
+      div.className = lines[i].cls;
+      div.textContent = '> ' + lines[i].t.replace('&amp;','&');
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      i++;
+      setTimeout(step, 420);
+    } else {
+      setTimeout(()=>{ document.getElementById('success-box').style.display = 'block'; }, 300);
+    }
+  }
+  step();
+}
+</script>
+
+</body>
+</html>

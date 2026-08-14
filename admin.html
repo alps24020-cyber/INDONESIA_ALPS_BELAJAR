@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Billing — Awan Nusantara</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span>awan nusantara</div>
+    <nav class="sidenav">
+      <a href="#" class="active">📊 Ringkasan</a>
+      <a href="#pelanggan">👤 Pelanggan</a>
+      <a href="#server">🖥 Server</a>
+      <a href="#invoice">🧾 Invoice</a>
+      <a href="index.html" style="margin-top:20px;border-top:1px solid var(--steel);padding-top:16px">← Ke situs jualan</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Ringkasan</h1>
+        <p>Status reseller VPS &amp; hosting Anda hari ini</p>
+      </div>
+      <a href="order.html" class="btn btn-signal btn-sm">+ Pesanan baru</a>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Pendapatan bulan ini</span><b>Rp48.2jt</b><span class="delta">↑ 12% dari bulan lalu</span></div>
+      <div class="kpi"><span>Server aktif</span><b>3.240</b><span class="delta">↑ 46 minggu ini</span></div>
+      <div class="kpi"><span>Invoice jatuh tempo</span><b>18</b><span class="delta down">↑ 4 dari kemarin</span></div>
+      <div class="kpi"><span>Pelanggan aktif</span><b>1.180</b><span class="delta">↑ 23 bulan ini</span></div>
+    </div>
+
+    <div class="panel" id="server">
+      <div class="panel-head"><h3>Status server terbaru</h3><a href="#" class="rowact mono">Lihat semua →</a></div>
+      <table>
+        <thead><tr><th>Server</th><th>Pelanggan</th><th>Paket</th><th>Lokasi</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="strong mono">vps-2218</td><td>Dimas Pratama</td><td>Growth</td><td>Jakarta</td><td><span class="tag on"><span class="d"></span>Online</span></td><td><a href="#" class="rowact">Kelola</a></td></tr>
+          <tr><td class="strong mono">vps-2217</td><td>Siti Nurhaliza</td><td>Scale</td><td>Singapore</td><td><span class="tag on"><span class="d"></span>Online</span></td><td><a href="#" class="rowact">Kelola</a></td></tr>
+          <tr><td class="strong mono">vps-2216</td><td>Warung Digital Sejahtera</td><td>Growth</td><td>Jakarta</td><td><span class="tag on"><span class="d"></span>Online</span></td><td><a href="#" class="rowact">Kelola</a></td></tr>
+          <tr><td class="strong mono">vps-2215</td><td>Rangga Adi</td><td>Starter</td><td>Tokyo</td><td><span class="tag off"><span class="d"></span>Ditangguhkan</span></td><td><a href="#" class="rowact">Kelola</a></td></tr>
+          <tr><td class="strong mono">vps-2214</td><td>CV Maju Bersama</td><td>Scale</td><td>Jakarta</td><td><span class="tag on"><span class="d"></span>Online</span></td><td><a href="#" class="rowact">Kelola</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel" id="invoice">
+      <div class="panel-head"><h3>Invoice terbaru</h3><a href="#" class="rowact mono">Lihat semua →</a></div>
+      <table>
+        <thead><tr><th>Invoice</th><th>Pelanggan</th><th>Nominal</th><th>Jatuh tempo</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="strong mono">INV-10231</td><td>Dimas Pratama</td><td>Rp120.000</td><td>18 Agu 2026</td><td><span class="tag paid"><span class="d"></span>Lunas</span></td><td><a href="#" class="rowact">Detail</a></td></tr>
+          <tr><td class="strong mono">INV-10230</td><td>Siti Nurhaliza</td><td>Rp310.000</td><td>17 Agu 2026</td><td><span class="tag due"><span class="d"></span>Jatuh tempo</span></td><td><a href="#" class="rowact">Detail</a></td></tr>
+          <tr><td class="strong mono">INV-10229</td><td>Warung Digital Sejahtera</td><td>Rp120.000</td><td>16 Agu 2026</td><td><span class="tag paid"><span class="d"></span>Lunas</span></td><td><a href="#" class="rowact">Detail</a></td></tr>
+          <tr><td class="strong mono">INV-10228</td><td>Rangga Adi</td><td>Rp45.000</td><td>10 Agu 2026</td><td><span class="tag due"><span class="d"></span>Jatuh tempo</span></td><td><a href="#" class="rowact">Detail</a></td></tr>
+          <tr><td class="strong mono">INV-10227</td><td>CV Maju Bersama</td><td>Rp310.000</td><td>14 Agu 2026</td><td><span class="tag paid"><span class="d"></span>Lunas</span></td><td><a href="#" class="rowact">Detail</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel" id="pelanggan">
+      <div class="panel-head"><h3>Pelanggan</h3><a href="#" class="rowact mono">Lihat semua →</a></div>
+      <table>
+        <thead><tr><th>Nama</th><th>Email</th><th>Server</th><th>Total tagihan/bln</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">Dimas Pratama</td><td>dimas@email.com</td><td>1</td><td>Rp120.000</td><td><span class="tag paid"><span class="d"></span>Aktif</span></td></tr>
+          <tr><td class="strong">Siti Nurhaliza</td><td>siti@email.com</td><td>2</td><td>Rp430.000</td><td><span class="tag due"><span class="d"></span>Tunggakan</span></td></tr>
+          <tr><td class="strong">Warung Digital Sejahtera</td><td>admin@wds.co.id</td><td>3</td><td>Rp360.000</td><td><span class="tag paid"><span class="d"></span>Aktif</span></td></tr>
+          <tr><td class="strong">CV Maju Bersama</td><td>it@majubersama.id</td><td>4</td><td>Rp1.240.000</td><td><span class="tag paid"><span class="d"></span>Aktif</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
